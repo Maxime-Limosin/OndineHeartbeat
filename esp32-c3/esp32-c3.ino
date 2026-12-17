@@ -25,7 +25,7 @@ void loop()
   delay(idleDelay);
 
   if(!isWifiConnected()) {
-    initWifi();
+    WiFi.reconnect();
     return;
   }
 
