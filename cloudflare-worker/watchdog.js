@@ -44,7 +44,12 @@ export async function checkOffline(env) {
   if (now - reference < OFFLINE_AFTER_MS)
     return
 
-  await notify(env, `🪫 Hors ligne, dernier signal à ${formatParisTime(state.lastSeen)}`)
+  const { ok } = await notify(env, `🪫 Hors ligne, dernier signal à ${formatParisTime(state.lastSeen)}`)
+  if (!ok) {
+    console.info({ message: "Power off not notified, will retry" })
+    return
+  }
+
   await saveState(env, { ...state, online: false })
   console.info({ message: "Power off" })
 }
